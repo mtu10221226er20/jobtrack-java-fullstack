@@ -7,6 +7,7 @@ com/jobtrack/web/dto/DashboardDtos.class
 com/jobtrack/domain/Application.class
 com/jobtrack/security/UserPrincipal.class
 com/jobtrack/service/AuthService.class
+com/jobtrack/security/ApiErrorJson.class
 com/jobtrack/web/dto/AuthDtos$AuthResponse.class
 com/jobtrack/web/dto/AuthDtos$UpdateProfileRequest.class
 com/jobtrack/web/GlobalExceptionHandler$ApiError.class

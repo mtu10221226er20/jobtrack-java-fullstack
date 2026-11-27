@@ -17,6 +17,7 @@
 /workspace/jobtrack-java-fullstack/backend/src/main/java/com/jobtrack/repository/JobSpecifications.java
 /workspace/jobtrack-java-fullstack/backend/src/main/java/com/jobtrack/repository/SavedJobRepository.java
 /workspace/jobtrack-java-fullstack/backend/src/main/java/com/jobtrack/repository/UserRepository.java
+/workspace/jobtrack-java-fullstack/backend/src/main/java/com/jobtrack/security/ApiErrorJson.java
 /workspace/jobtrack-java-fullstack/backend/src/main/java/com/jobtrack/security/CustomUserDetailsService.java
 /workspace/jobtrack-java-fullstack/backend/src/main/java/com/jobtrack/security/JwtAuthenticationFilter.java
 /workspace/jobtrack-java-fullstack/backend/src/main/java/com/jobtrack/security/JwtService.java
