@@ -119,4 +119,12 @@ public class ApplicationService {
         application.setUpdatedAt(Instant.now());
         applicationRepository.save(application);
     }
+
+    private static String trimToNull(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
 }
