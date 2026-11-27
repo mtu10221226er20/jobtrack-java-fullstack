@@ -16,7 +16,6 @@ import com.jobtrack.web.dto.JobDtos;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -97,9 +96,10 @@ public class DashboardService {
     }
 
     private Map<String, Long> statusMap(List<Object[]> rows) {
-        Map<String, Long> result = new EnumMap<>(ApplicationStatus.class).entrySet().stream()
-                .collect(java.util.stream.Collectors.toMap(Map.Entry::getKey, e -> 0L,
-                        (a, b) -> a, java.util.LinkedHashMap::new));
+        Map<String, Long> result = new java.util.LinkedHashMap<>();
+        for (ApplicationStatus status : ApplicationStatus.values()) {
+            result.put(status.name(), 0L);
+        }
         for (Object[] row : rows) {
             result.put(((ApplicationStatus) row[0]).name(), (Long) row[1]);
         }
