@@ -83,6 +83,13 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Spring Boot 4 modularised test support: MockMvc auto-configuration lives here. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Jackson 2 is used directly by the integration test to build request payloads;
              its version is managed by Spring Boot's jackson-2 BOM (2.21.8). -->
         <dependency>
