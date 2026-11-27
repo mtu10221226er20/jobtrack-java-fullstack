@@ -276,8 +276,7 @@ a { text-decoration: none; }
 
 /* ---------- Section headers ---------- */
 .jt-eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   font-size: 0.74rem;
   font-weight: 800;
   color: var(--jt-primary);
