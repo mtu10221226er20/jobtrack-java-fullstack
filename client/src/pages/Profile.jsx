@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { api } from '../../api/client';
-import { useAuth } from '../../context/AuthContext';
-import Spinner from '../../components/Spinner';
+import { api } from '../api/client';
+import { useAuth } from '../context/AuthContext';
+import Spinner from '../components/Spinner';
 
 export default function Profile() {
   const { user, isRecruiter, refresh } = useAuth();
