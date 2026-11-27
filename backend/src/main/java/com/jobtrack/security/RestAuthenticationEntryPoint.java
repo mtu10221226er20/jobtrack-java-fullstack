@@ -1,6 +1,5 @@
 package com.jobtrack.security;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
@@ -10,17 +9,14 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.time.Instant;
-import java.util.LinkedHashMap;
-import java.util.Map;
 
+/**
+ * Returns a JSON 401 for unauthenticated API calls instead of a login redirect.
+ * The payload is written directly so the response does not depend on the JSON mapper
+ * chosen by the Spring Boot version.
+ */
 @Component
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
-
-    private final ObjectMapper objectMapper;
-
-    public RestAuthenticationEntryPoint(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
 
     @Override
     public void commence(HttpServletRequest request,
@@ -28,12 +24,11 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
                          AuthenticationException authException) throws IOException {
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("timestamp", Instant.now().toString());
-        body.put("status", HttpServletResponse.SC_UNAUTHORIZED);
-        body.put("error", "Unauthorized");
-        body.put("message", "Authentication required. Please sign in with a valid token.");
-        body.put("path", request.getRequestURI());
-        objectMapper.writeValue(response.getOutputStream(), body);
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(ApiErrorJson.build(
+                HttpServletResponse.SC_UNAUTHORIZED,
+                "Unauthorized",
+                "Authentication required. Please sign in with a valid token.",
+                request.getRequestURI()));
     }
 }
