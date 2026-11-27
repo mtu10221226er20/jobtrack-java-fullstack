@@ -34,8 +34,9 @@ class JobTrackApiIntegrationTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    // Spring Boot 4 auto-configures a Jackson 3 mapper, so the test builds its own JSON mapper
+    // explicitly instead of relying on the com.fasterxml ObjectMapper bean.
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Test
     void registersLogsInAndEnforcesRoleBoundaries() throws Exception {
