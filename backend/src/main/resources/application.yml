@@ -1,5 +1,9 @@
 server:
   port: ${PORT:8080}
+  # AppJet terminates TLS in front of the app. Without this, the container sees plain http,
+  # so a browser POST with "Origin: https://..." looks cross-origin and Spring's CORS filter
+  # rejects it with 403 (login/register would fail while GETs keep working).
+  forward-headers-strategy: framework
   error:
     include-message: always
 
