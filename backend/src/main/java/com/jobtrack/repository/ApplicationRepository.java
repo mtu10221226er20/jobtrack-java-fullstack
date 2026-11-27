@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,4 +40,9 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
     List<Application> findTop6ByJobRecruiterIdOrderByAppliedAtDesc(Long recruiterId);
 
     List<Application> findTop6ByApplicantIdOrderByAppliedAtDesc(Long applicantId);
+
+    @Query("select a.job.id from Application a where a.applicant.id = :applicantId and a.job.id in :jobIds")
+    List<Long> findAppliedJobIds(@Param("applicantId") Long applicantId, @Param("jobIds") Collection<Long> jobIds);
+
+    long countByJobId(Long jobId);
 }
