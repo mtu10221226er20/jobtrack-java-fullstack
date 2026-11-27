@@ -21,4 +21,6 @@ public interface SavedJobRepository extends JpaRepository<SavedJob, Long> {
 
     @Query("select s.job.id from SavedJob s where s.user.id = :userId and s.job.id in :jobIds")
     List<Long> findSavedJobIds(@Param("userId") Long userId, @Param("jobIds") Collection<Long> jobIds);
+
+    void deleteByJobId(Long jobId);
 }
