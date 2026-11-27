@@ -116,7 +116,6 @@ export const api = {
   savedJobs: (signal) => request('/api/seeker/saved-jobs', { signal }),
   saveJob: (jobId) => request(`/api/seeker/saved-jobs/${jobId}`, { method: 'POST' }),
   unsaveJob: (jobId) => request(`/api/seeker/saved-jobs/${jobId}`, { method: 'DELETE' }),
-  recommended: (signal) => request('/api/seeker/recommended', { signal }),
 
   /* ---------- recruiter ---------- */
   recruiterDashboard: (signal) => request('/api/recruiter/dashboard', { signal }),
