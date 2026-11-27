@@ -90,12 +90,13 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Jackson 2 is used directly by the integration test to build request payloads;
-             its version is managed by Spring Boot's jackson-2 BOM (2.21.8). -->
+        <!-- jjwt-jackson (the JWT JSON binding) is built against Jackson 2, but Spring Boot 4
+             ships Jackson 3 (tools.jackson) only. Keeping Jackson 2 on the runtime classpath is
+             required, otherwise JWT creation fails with NoClassDefFoundError: JsonSerializer.
+             Version is managed by Spring Boot's jackson-2 BOM (2.21.8). -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 
