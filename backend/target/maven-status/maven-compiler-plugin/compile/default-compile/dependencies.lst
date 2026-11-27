@@ -71,4 +71,6 @@ classpath:/home/user/.m2/repository/io/micrometer/micrometer-observation/1.18.0/
 classpath:/home/user/.m2/repository/io/micrometer/micrometer-commons/1.18.0/micrometer-commons-1.18.0.jar	51335:1795777101757
 classpath:/home/user/.m2/repository/org/springframework/security/spring-security-web/7.2.0/spring-security-web-7.2.0.jar	941847:1795777102000
 classpath:/home/user/.m2/repository/org/springframework/boot/spring-boot-web-server/4.2.0/spring-boot-web-server-4.2.0.jar	185845:1795777098099
+classpath:/home/user/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.21.8/jackson-databind-2.21.8.jar	1713950:1795777102162
 classpath:/home/user/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar	82104:1795776174159
+classpath:/home/user/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.21.8/jackson-core-2.21.8.jar	599566:1795777101926
